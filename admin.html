@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - AAVISHKAR 5.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0a0a0a;
+        }
+        .font-orbitron { font-family: 'Orbitron', sans-serif; }
+    </style>
+</head>
+<body class="text-gray-200 bg-gray-900">
+
+    <!-- Header -->
+     <header class="bg-black/80 backdrop-blur-sm fixed top-0 left-0 right-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                 <img src="https://i.ibb.co/6nB1sC8/gvp-logo.png" alt="GVP Logo" class="h-12">
+                <span class="text-xl font-bold font-orbitron text-white">AAVISHKAR 5.0 - ADMIN</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span id="user-email" class="hidden md:block text-gray-400"></span>
+                <button id="logout-btn" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-6 rounded-lg transition">
+                    Logout
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="pt-24 pb-12 px-4">
+        <div class="container mx-auto">
+            <h1 class="text-4xl font-bold text-center text-white font-orbitron mb-8">Registrations Overview</h1>
+            
+            <div id="loader" class="text-center py-10">
+                <h2 class="text-xl text-orange-400">Loading Registrations...</h2>
+            </div>
+            
+            <div id="admin-content" class="hidden bg-gray-800/50 rounded-lg p-6">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left text-gray-300">
+                        <thead class="text-xs text-orange-400 uppercase bg-gray-700/50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3">Type</th>
+                                <th scope="col" class="px-6 py-3">Name / Team Name</th>
+                                <th scope="col" class="px-6 py-3">Email</th>
+                                <th scope="col" class="px-6 py-3">Phone</th>
+                                <th scope="col" class="px-6 py-3">College / Dept</th>
+                                <th scope="col" class="px-6 py-3">Payment</th>
+                                <th scope="col" class="px-6 py-3">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="registrations-table-body">
+                            <!-- Data will be populated here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                 <p id="no-registrations" class="text-center text-gray-400 py-10 hidden">No registrations found yet.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Firebase SDKs -->
+    <script type="module">
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyA3vI3Py3zX2D6BwgLBe2KXHu-7lIyqe4M",
+            authDomain: "aavishkar-77194.firebaseapp.com",
+            projectId: "aavishkar-77194",
+            storageBucket: "aavishkar-77194.appspot.com",
+            messagingSenderId: "264922863273",
+            appId: "1:264922863273:web:285d826c48deb338bffbb8",
+            measurementId: "G-B3FWVXD2FM"
+        };
+        
+        // Import functions
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.5.2/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.5.2/firebase-auth.js";
+        import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.5.2/firebase-firestore.js";
+        
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const loader = document.getElementById('loader');
+        const adminContent = document.getElementById('admin-content');
+        const userEmailSpan = document.getElementById('user-email');
+        const logoutBtn = document.getElementById('logout-btn');
+        const tableBody = document.getElementById('registrations-table-body');
+        const noRegistrationsMsg = document.getElementById('no-registrations');
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                // For now, any logged in user can see this. We'll add roles later.
+                userEmailSpan.textContent = user.email;
+                userEmailSpan.classList.remove('hidden');
+                fetchRegistrations();
+            } else {
+                window.location.href = 'login.html';
+            }
+        });
+
+        logoutBtn.addEventListener('click', () => {
+            signOut(auth).then(() => window.location.href = 'index.html');
+        });
+
+        async function fetchRegistrations() {
+            try {
+                const querySnapshot = await getDocs(collection(db, "registrations"));
+                
+                loader.classList.add('hidden');
+                adminContent.classList.remove('hidden');
+                
+                if (querySnapshot.empty) {
+                    noRegistrationsMsg.classList.remove('hidden');
+                    return;
+                }
+
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const row = document.createElement('tr');
+                    row.className = 'bg-gray-800 border-b border-gray-700 hover:bg-gray-600/50';
+
+                    const registrationDate = data.registeredAt.toDate().toLocaleDateString('en-IN');
+                    
+                    row.innerHTML = `
+                        <td class="px-6 py-4 font-medium whitespace-nowrap ${data.type === 'gvp' ? 'text-green-400' : 'text-blue-400'}">${data.type.toUpperCase()}</td>
+                        <td class="px-6 py-4">${data.name || data.teamName}</td>
+                        <td class="px-6 py-4">${data.email}</td>
+                        <td class="px-6 py-4">${data.phone || data.teamLeadPhone}</td>
+                        <td class="px-6 py-4">${data.department || data.college}</td>
+                        <td class="px-6 py-4 capitalize ${data.paymentStatus === 'pending' ? 'text-yellow-400' : 'text-green-400'}">${data.paymentStatus}</td>
+                        <td class="px-6 py-4">${registrationDate}</td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+
+            } catch (error) {
+                console.error("Error fetching registrations: ", error);
+                loader.textContent = "Failed to load data.";
+            }
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AAVISHKAR 5.0 - GVP College</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #000000;
+        }
+        .font-orbitron { font-family: 'Orbitron', sans-serif; }
+        .hero-bg {
+            background: #0a0a0a;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: radial-gradient(circle at center, rgba(255, 121, 0, 0.1) 0%, rgba(255, 121, 0, 0) 60%);
+            animation: pulse 5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 0.7; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(0.9); opacity: 0.7; }
+        }
+        .tricolor-text {
+            background: linear-gradient(90deg, #FF9933, #FFFFFF, #138808);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glow-btn {
+            box-shadow: 0 0 5px #ff7900, 0 0 15px #ff7900, 0 0 25px #ff7900;
+            transition: all 0.3s ease;
+        }
+        .glow-btn:hover {
+            box-shadow: 0 0 10px #ff983f, 0 0 25px #ff983f, 0 0 40px #ff983f;
+        }
+        nav { z-index: 1000; }
+        main { padding-top: 80px; } /* To prevent content from hiding behind sticky nav */
+    </style>
+</head>
+<body class="text-gray-200">
+
+    <!-- Header / Navigation -->
+    <header class="bg-black/80 backdrop-blur-sm fixed top-0 left-0 right-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                 <img src="https://i.ibb.co/6nB1sC8/gvp-logo.png" alt="GVP Logo" class="h-12">
+                <span class="text-xl font-bold font-orbitron text-white">AAVISHKAR 5.0</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="text-gray-300 hover:text-orange-400 transition">Home</a>
+                <a href="#events" class="text-gray-300 hover:text-orange-400 transition">Events</a>
+                <a href="#hackathon" class="text-gray-300 hover:text-orange-400 transition">Hackathon</a>
+                <a href="#workshops" class="text-gray-300 hover:text-orange-400 transition">Workshops</a>
+                <a href="#contact" class="text-gray-300 hover:text-orange-400 transition">Contact</a>
+            </div>
+            <a href="login.html" class="hidden md:block bg-orange-600 text-white font-bold py-2 px-6 rounded-lg glow-btn">
+                Login to Register
+            </a>
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-white focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#home" class="block py-2 px-4 text-sm hover:bg-gray-700">Home</a>
+            <a href="#events" class="block py-2 px-4 text-sm hover:bg-gray-700">Events</a>
+            <a href="#hackathon" class="block py-2 px-4 text-sm hover:bg-gray-700">Hackathon</a>
+            <a href="#workshops" class="block py-2 px-4 text-sm hover:bg-gray-700">Workshops</a>
+            <a href="#contact" class="block py-2 px-4 text-sm hover:bg-gray-700">Contact</a>
+            <a href="login.html" class="block py-4 px-4 text-center bg-orange-600 font-bold">Login to Register</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero-bg min-h-screen flex items-center justify-center text-center p-6 pt-20">
+            <div class="relative z-10">
+                <img src="https://i.ibb.co/6nB1sC8/gvp-logo.png" alt="GVP Logo" class="mx-auto h-24 mb-6">
+                <h2 class="text-2xl md:text-4xl font-light text-gray-300 tracking-wider mb-4">
+                    GAYATRI VIDYA PARISHAD COLLEGE FOR DEGREE AND PG COURSES
+                </h2>
+                <h1 class="text-7xl md:text-9xl font-extrabold font-orbitron tricolor-text animate-pulse">
+                    AAVISHKAR 5.0
+                </h1>
+                <p class="text-lg md:text-xl text-gray-400 mt-6 max-w-3xl mx-auto">
+                    Where innovation meets intellect. Dive into three days of intense competition, learning, and futuristic tech.
+                </p>
+                <div id="countdown" class="flex justify-center gap-4 md:gap-8 mt-12 text-white">
+                    <div class="glass-card p-4 rounded-lg w-24">
+                        <span id="days" class="text-4xl font-bold font-orbitron">00</span>
+                        <span class="block text-sm">Days</span>
+                    </div>
+                    <div class="glass-card p-4 rounded-lg w-24">
+                        <span id="hours" class="text-4xl font-bold font-orbitron">00</span>
+                        <span class="block text-sm">Hours</span>
+                    </div>
+                    <div class="glass-card p-4 rounded-lg w-24">
+                        <span id="minutes" class="text-4xl font-bold font-orbitron">00</span>
+                        <span class="block text-sm">Minutes</span>
+                    </div>
+                    <div class="glass-card p-4 rounded-lg w-24">
+                        <span id="seconds" class="text-4xl font-bold font-orbitron">00</span>
+                        <span class="block text-sm">Seconds</span>
+                    </div>
+                </div>
+                <div class="mt-16">
+                    <a href="login.html" class="bg-orange-600 text-white font-bold py-4 px-10 rounded-lg text-lg glow-btn">
+                        Login to Register
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events Section -->
+        <section id="events" class="py-20 px-6 container mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-12 font-orbitron">Our <span class="text-orange-500">Events</span></h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Technical -->
+                <div class="glass-card p-6 rounded-lg text-center">
+                    <h3 class="text-2xl font-bold text-orange-500 mb-4">Technical Events</h3>
+                    <ul class="text-gray-300">
+                        <li>Codeathon</li>
+                        <li>Ideathon</li>
+                        <li>Technical Quiz</li>
+                    </ul>
+                </div>
+                <!-- Non-Technical -->
+                <div class="glass-card p-6 rounded-lg text-center">
+                    <h3 class="text-2xl font-bold text-orange-500 mb-4">Non-Technical Events</h3>
+                    <ul class="text-gray-300">
+                        <li>E-Sports</li>
+                        <li>Non-Tech Quiz</li>
+                        <li>Escape Room</li>
+                        <li>Treasure Hunt</li>
+                        <li>E-Poster</li>
+                        <li>Best out of Waste</li>
+                    </ul>
+                </div>
+                <!-- Culturals -->
+                <div class="glass-card p-6 rounded-lg text-center md:col-span-2 lg:col-span-1">
+                    <h3 class="text-2xl font-bold text-orange-500 mb-4">Culturals</h3>
+                    <p class="text-gray-300">A vibrant showcase of talent and creativity. Details coming soon!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hackathon Section -->
+        <section id="hackathon" class="py-20 px-6 bg-gray-900/50">
+            <div class="container mx-auto text-center">
+                <h2 class="text-4xl font-bold mb-4 font-orbitron">Aavishkar <span class="text-orange-500">Hackathon</span></h2>
+                <p class="max-w-3xl mx-auto text-gray-400 mb-8">
+                    Compete with the best minds to build innovative solutions. Problem statements and domains will be revealed soon. Open to all college students.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <span class="bg-orange-900/50 text-orange-300 py-2 px-4 rounded-full">Web & Mobile</span>
+                    <span class="bg-orange-900/50 text-orange-300 py-2 px-4 rounded-full">AI / ML</span>
+                    <span class="bg-orange-900/50 text-orange-300 py-2 px-4 rounded-full">Cybersecurity</span>
+                    <span class="bg-orange-900/50 text-orange-300 py-2 px-4 rounded-full">IoT</span>
+                    <span class="bg-orange-900/50 text-orange-300 py-2 px-4 rounded-full">Game Dev / AR & VR</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Workshops Section -->
+        <section id="workshops" class="py-20 px-6 container mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-12 font-orbitron">Hands-On <span class="text-orange-500">Workshops</span></h2>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="glass-card p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold text-orange-500 mb-2">Android Development</h3>
+                    <p class="text-gray-400">Build your first mobile application from scratch with expert guidance.</p>
+                </div>
+                <div class="glass-card p-6 rounded-lg">
+                    <h3 class="text-2xl font-bold text-orange-500 mb-2">AI with LLMs</h3>
+                    <p class="text-gray-400">Explore the world of Large Language Models and build your own AI-powered tools.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <footer id="contact" class="bg-gray-900/50 py-12 px-6">
+            <div class="container mx-auto text-center text-gray-400">
+                <h2 class="text-3xl font-bold text-white mb-6 font-orbitron">Contact Us</h2>
+                <div class="mb-6">
+                    <p class="font-bold text-lg text-orange-500">Prof. D. Saritha</p>
+                    <p>Convener</p>
+                </div>
+                <div class="mb-8">
+                    <p class="font-bold text-lg text-orange-500">Dr. D D S N Raju</p>
+                    <p>Co-Convener</p>
+                </div>
+                <div class="mb-8">
+                    <a href="https://www.gvpcdpgc.edu.in/#gsc.tab=0" target="_blank" rel="noopener noreferrer" class="hover:text-orange-400 underline">
+                        Visit College Website
+                    </a>
+                </div>
+                <div class="flex justify-center space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-orange-400"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2c-4.42 0-8 3.58-8 8a8.003 8.003 0 004.582 7.152.639.639 0 01.343.957l-1.42 2.486a.64.64 0 00.9.899l2.486-1.42a.64.64 0 01.957.343A7.998 7.998 0 0012.315 22c4.42 0 8-3.58 8-8s-3.58-8-8-8zm0 1.28a6.72 6.72 0 110 13.44A6.72 6.72 0 0112.315 3.28zM10.45 8.44a.96.96 0 100 1.92h3.73a.96.96 0 100-1.92h-3.73zm0 4.16a.96.96 0 100 1.92h3.73a.96.96 0 100-1.92h-3.73z" clip-rule="evenodd" /></svg> Instagram</a>
+                    <a href="#" class="text-gray-400 hover:text-orange-400"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg> LinkedIn</a>
+                </div>
+                 <p class="mt-8 text-sm">&copy; 2025 GAYATRI VIDYA PARISHAD COLLEGE. All rights reserved.</p>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Countdown Timer
+        const countdown = () => {
+            const eventDate = new Date("December 11, 2025 09:00:00").getTime();
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = String(days).padStart(2, '0');
+            document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+
+            if (distance < 0) {
+                clearInterval(interval);
+                document.getElementById("countdown").innerHTML = "<div class='text-2xl font-bold text-orange-500'>The event is live!</div>";
+            }
+        };
+        const interval = setInterval(countdown, 1000);
+        countdown(); // initial call
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+
+</body>
+</html>
+
